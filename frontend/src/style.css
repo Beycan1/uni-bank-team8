@@ -1,0 +1,173 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #eaf0f6;
+  background: #0c1118;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 85% 0%, #173c3d 0, transparent 34rem),
+    #0c1118;
+}
+
+button, input { font: inherit; }
+
+.page {
+  width: min(1050px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.topbar, .section-heading, .deposit-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 0; font-size: clamp(2rem, 5vw, 3.2rem); }
+h2 { margin-bottom: 20px; font-size: 1.35rem; }
+
+.eyebrow, .label, .muted, .footnote {
+  color: #9aa8b6;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin: 32px 0 18px;
+}
+
+.card, .panel, .deposit-card {
+  border: 1px solid #263341;
+  border-radius: 16px;
+  background: #141d27;
+}
+
+.card {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px;
+}
+
+.card strong {
+  overflow-wrap: anywhere;
+  font-size: .95rem;
+}
+
+.panel { padding: 24px; }
+.section-heading { margin-bottom: 12px; }
+.section-heading h2 { margin-bottom: 0; }
+
+.deposit-list { display: grid; gap: 12px; }
+.deposit-card { padding: 18px; }
+.deposit-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.deposit-details span { color: #9aa8b6; font-size: .88rem; }
+.deposit-details strong { display: block; margin-top: 4px; color: #eaf0f6; }
+
+.badge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: .75rem;
+}
+.badge.open { color: #73e2b2; background: #15382f; }
+.badge.closed { color: #c1cbd5; background: #303945; }
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+label { display: block; margin: 14px 0 7px; color: #b7c3ce; font-size: .9rem; }
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #344454;
+  border-radius: 10px;
+  outline: none;
+  color: #f3f6f9;
+  background: #0c131c;
+}
+input:focus { border-color: #51d0a6; }
+
+.button {
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.button.primary { color: #071510; background: #55d6a9; }
+.button.secondary { color: #eaf0f6; background: #263341; }
+.button:disabled { opacity: .5; cursor: not-allowed; }
+form .button { width: 100%; margin-top: 16px; }
+.message { margin: 18px 0 8px; color: #73e2b2; overflow-wrap: anywhere; }
+.message.error { color: #ff9a9a; }
+.footnote { margin-bottom: 0; font-size: .82rem; line-height: 1.5; }
+
+@media (max-width: 700px) {
+  .page { padding-top: 28px; }
+  .summary, .actions { grid-template-columns: 1fr; }
+  .deposit-details { grid-template-columns: 1fr; }
+  .topbar { align-items: flex-start; flex-direction: column; }
+}
+
+.admin-panel {
+  margin-bottom: 18px;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-grid form {
+  min-width: 0;
+}
+
+.admin-grid .button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.withdraw-button {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.withdraw-button:disabled {
+  color: #b7c3ce;
+  background: #303945;
+}

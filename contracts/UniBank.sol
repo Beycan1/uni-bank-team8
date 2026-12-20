@@ -64,6 +64,7 @@ contract UniBank {
     event UserRemoved(address indexed account);
     event DepositMade(address indexed account, uint256 indexed depositIndex, uint256 amount, uint256 rateBP, uint256 timestamp);
     event WithdrawalMade(address indexed account, uint256 indexed depositIndex, uint256 principal, uint256 interest, uint256 timestamp);
+    event DepositTransferred(address indexed from, address indexed to, uint256 fromDepositIndex, uint256 toDepositIndex);
     
     // ============================================
     // MODIFIERS
@@ -276,6 +277,35 @@ contract UniBank {
         require(success, "Transfer failed.");
         
         emit WithdrawalMade(msg.sender, depositIndex, principal, interest, block.timestamp);
+    }
+
+    /**
+    * @notice Transfers an entire active deposit to another authorized user.
+    * @param depositIndex Index of the sender's deposit.
+    * @param recipient Address of the new deposit owner.
+    */
+    function transferDeposit(uint256 depositIndex, address recipient) external onlyIfBankActive onlyAuthorizedUser {
+        // Validate the deposit index and make sure the deposit is active.
+        require(depositIndex < deposits[msg.sender].length, "Invalid deposit index.");
+        require(!deposits[msg.sender][depositIndex].withdrawn, "Deposit is not active.");
+        
+        // Validate the recipient address and authorization.
+        require(recipient != address(0), "Invalid recipient address.");
+        require(recipient != msg.sender, "Cannot transfer to yourself.");
+        require(authorizedUsers[recipient], "Recipient is not authorized.");
+
+        // Copy the original deposit details before modifying the sender's record.
+        DepositHistory memory transferredDeposit = deposits[msg.sender][depositIndex];
+
+        // Mark the sender's original deposit as inactive.
+        deposits[msg.sender][depositIndex].withdrawn = true;
+
+        // Append the transferred deposit to the recipient's deposit history.
+        deposits[recipient].push(transferredDeposit);
+        uint256 newDepositIndex = deposits[recipient].length - 1;
+
+        // Emit an event containing both users and their deposit indexes.
+        emit DepositTransferred(msg.sender, recipient, depositIndex, newDepositIndex);
     }
     
     // ============================================

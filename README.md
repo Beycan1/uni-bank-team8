@@ -599,6 +599,13 @@ After performing a successful transfer, verify that:
 - **(Team 8)** The sender's old record remains in the deposit history but is marked as inactive.
 - **(Team 8)** The recipient receives a new record appended to their deposit history.
 
+## Frontend demonstration
+
+The frontend uses MetaMask with Hardhat Local (chain ID 1337). This is separate
+from Remix VM (Prague), so a contract deployed in Remix VM is not available to
+the frontend. Deploy the contract to the network used by the frontend before
+testing the UI.
+
 ## License
 
 MIT License - Educational purposes
